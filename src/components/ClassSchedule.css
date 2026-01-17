@@ -1,0 +1,475 @@
+.class-schedule {
+  padding: 60px 20px;
+  animation: fadeIn 0.8s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.schedule-header {
+  text-align: center;
+  margin-bottom: 50px;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.schedule-header h2 {
+  font-size: 42px;
+  margin-bottom: 15px;
+  color: #333;
+  animation: fadeInUp 0.6s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.schedule-header p {
+  font-size: 18px;
+  color: #666;
+}
+
+.classes-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 30px;
+  margin-bottom: 80px;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.class-card {
+  background: white;
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  border-left: 4px solid #0066CC;
+  position: relative;
+  overflow: hidden;
+  animation: slideUp 0.6s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.class-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #0066CC, transparent);
+  animation: slideRight 2s ease infinite;
+}
+
+@keyframes slideRight {
+  0% {
+    width: 0;
+  }
+  50% {
+    width: 100%;
+  }
+  100% {
+    width: 0;
+  }
+}
+
+.class-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 40px rgba(255, 107, 107, 0.2);
+}
+
+.class-header-info {
+  margin-bottom: 20px;
+}
+
+.class-header-info h3 {
+  font-size: 24px;
+  margin: 0 0 10px 0;
+  color: #333;
+  transition: color 0.3s ease;
+}
+
+.class-card:hover .class-header-info h3 {
+  color: #0066CC;
+}
+
+.trainer-badge {
+  background: #FFE8E8;
+  color: #0066CC;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-block;
+  transition: all 0.3s ease;
+}
+
+.class-card:hover .trainer-badge {
+  background: #0066CC;
+  color: white;
+  transform: scale(1.1);
+}
+
+.class-details {
+  margin-bottom: 15px;
+  padding: 15px 0;
+  border-top: 1px solid #eee;
+  border-bottom: 1px solid #eee;
+}
+
+.detail-item {
+  display: flex;
+  justify-content: space-between;
+  margin: 10px 0;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.detail-item:hover {
+  padding-left: 5px;
+}
+
+.detail-item .label {
+  color: #666;
+  font-weight: 600;
+}
+
+.detail-item .value {
+  color: #333;
+  font-weight: 700;
+}
+
+.capacity-bar {
+  width: 100%;
+  height: 8px;
+  background: #f0f0f0;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 15px;
+  position: relative;
+}
+
+.capacity-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #0066CC 0%, #06B6D4 100%);
+  transition: width 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+  animation: fillAnimation 1.5s ease-in-out;
+}
+
+@keyframes fillAnimation {
+  0% {
+    width: 0;
+  }
+}
+
+.full-notice {
+  background: #fff3cd;
+  color: #856404;
+  padding: 10px;
+  border-radius: 6px;
+  text-align: center;
+  margin-bottom: 15px;
+  font-size: 14px;
+  font-weight: 600;
+  animation: pulse 1s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.enroll-btn {
+  width: 100%;
+  background: #0066CC;
+  color: white;
+  border: none;
+  padding: 14px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.enroll-btn::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.enroll-btn:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+.enroll-btn:hover {
+  background: #06B6D4;
+  transform: translateY(-2px);
+}
+
+.class-benefits {
+  background: #f9f9f9;
+  padding: 60px 20px;
+  border-radius: 12px;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.class-benefits h2 {
+  text-align: center;
+  font-size: 38px;
+  margin-bottom: 50px;
+  color: #333;
+}
+
+.benefits-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+.benefit-item {
+  background: white;
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  display: flex;
+  gap: 20px;
+  transition: all 0.4s ease;
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.benefit-item:nth-child(1) { animation-delay: 0.1s; }
+.benefit-item:nth-child(2) { animation-delay: 0.15s; }
+.benefit-item:nth-child(3) { animation-delay: 0.2s; }
+.benefit-item:nth-child(4) { animation-delay: 0.25s; }
+
+.benefit-item:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 30px rgba(255, 107, 107, 0.1);
+}
+
+.benefit-icon {
+  font-size: 36px;
+  min-width: 50px;
+  text-align: center;
+  transition: transform 0.4s ease;
+}
+
+.benefit-item:hover .benefit-icon {
+  transform: scale(1.2);
+}
+
+.benefit-text h4 {
+  font-size: 16px;
+  margin: 0 0 8px 0;
+  color: #333;
+  transition: color 0.3s ease;
+}
+
+.benefit-item:hover .benefit-text h4 {
+  color: #0066CC;
+}
+
+.benefit-text p {
+  margin: 0;
+  color: #666;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+  .class-schedule {
+    padding: 40px 15px;
+  }
+
+  .schedule-header {
+    margin-bottom: 30px;
+  }
+
+  .schedule-header h2 {
+    font-size: 28px;
+  }
+
+  .schedule-header p {
+    font-size: 14px;
+  }
+
+  .classes-container {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .class-card {
+    padding: 20px;
+  }
+
+  .class-card h3 {
+    font-size: 18px;
+  }
+
+  .class-time {
+    font-size: 12px;
+  }
+
+  .trainer-name {
+    font-size: 13px;
+  }
+
+  .capacity-info {
+    font-size: 13px;
+  }
+
+  .enroll-btn {
+    padding: 10px 20px;
+    font-size: 13px;
+  }
+
+  .class-benefits {
+    padding: 40px 15px;
+  }
+
+  .class-benefits h2 {
+    font-size: 24px;
+  }
+
+  .benefit-items {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .benefit-item {
+    flex-direction: column;
+    text-align: center;
+    padding: 15px;
+  }
+
+  .benefit-icon {
+    font-size: 36px;
+    margin-bottom: 10px;
+  }
+
+  .benefit-text h4 {
+    font-size: 16px;
+  }
+
+  .benefit-text p {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .class-schedule {
+    padding: 30px 10px;
+  }
+
+  .schedule-header h2 {
+    font-size: 22px;
+  }
+
+  .schedule-header p {
+    font-size: 12px;
+  }
+
+  .class-card {
+    padding: 15px;
+  }
+
+  .class-card h3 {
+    font-size: 16px;
+  }
+
+  .class-time {
+    font-size: 11px;
+  }
+
+  .trainer-name {
+    font-size: 12px;
+  }
+
+  .capacity-info {
+    font-size: 12px;
+  }
+
+  .capacity-label {
+    font-size: 11px;
+  }
+
+  .full-notice {
+    font-size: 12px;
+  }
+
+  .enroll-btn {
+    padding: 8px 16px;
+    font-size: 12px;
+  }
+
+  .class-benefits {
+    padding: 30px 10px;
+  }
+
+  .class-benefits h2 {
+    font-size: 20px;
+  }
+
+  .benefit-items {
+    grid-template-columns: 1fr;
+  }
+
+  .benefit-item {
+    padding: 12px;
+  }
+
+  .benefit-icon {
+    font-size: 28px;
+  }
+
+  .benefit-text h4 {
+    font-size: 14px;
+  }
+
+  .benefit-text p {
+    font-size: 11px;
+  }
+}

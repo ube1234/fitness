@@ -1,0 +1,586 @@
+.services {
+  padding: 60px 20px;
+  animation: fadeIn 0.8s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.services-header {
+  text-align: center;
+  margin-bottom: 50px;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.services-header h2 {
+  font-size: 42px;
+  margin-bottom: 15px;
+  color: #333;
+  animation: fadeInUp 0.6s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.services-header p {
+  font-size: 18px;
+  color: #666;
+  line-height: 1.6;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+  margin-bottom: 80px;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.service-card {
+  background: white;
+  border-radius: 12px;
+  padding: 40px 30px;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  border-top: 4px solid #0066CC;
+  position: relative;
+  overflow: hidden;
+  animation: slideUp 0.6s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.service-1 { animation-delay: 0.1s; }
+.service-2 { animation-delay: 0.2s; }
+.service-3 { animation-delay: 0.3s; }
+.service-4 { animation-delay: 0.1s; }
+.service-5 { animation-delay: 0.2s; }
+.service-6 { animation-delay: 0.3s; }
+
+.service-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(255, 107, 107, 0.1) 0%, transparent 100%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.service-card:hover::before {
+  opacity: 1;
+}
+
+.service-card:hover {
+  transform: translateY(-15px);
+  box-shadow: 0 15px 40px rgba(255, 107, 107, 0.2);
+}
+
+.service-icon {
+  font-size: 48px;
+  margin-bottom: 20px;
+  display: inline-block;
+  transition: transform 0.4s ease;
+}
+
+.service-card:hover .service-icon {
+  transform: scale(1.2) rotate(-10deg);
+}
+
+.service-card h3 {
+  font-size: 22px;
+  margin-bottom: 15px;
+  color: #333;
+  transition: color 0.3s ease;
+}
+
+.service-card:hover h3 {
+  color: #0066CC;
+}
+
+.service-desc {
+  color: #666;
+  font-size: 15px;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.service-details {
+  display: flex;
+  justify-content: space-around;
+  padding: 20px 0;
+  border-top: 1px solid #eee;
+  border-bottom: 1px solid #eee;
+  margin-bottom: 20px;
+}
+
+.price {
+  font-size: 18px;
+  font-weight: 700;
+  color: #0066CC;
+}
+
+.duration {
+  color: #666;
+  font-size: 14px;
+}
+
+.book-btn {
+  width: 100%;
+  background: #0066CC;
+  color: white;
+  border: none;
+  padding: 14px 20px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.book-btn::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.book-btn:hover::after {
+  width: 300px;
+  height: 300px;
+}
+
+.book-btn:hover {
+  background: #06B6D4;
+  transform: translateY(-2px);
+}
+
+.pricing-plans {
+  max-width: 1200px;
+  margin: 80px auto;
+  padding: 60px 20px;
+  background: linear-gradient(135deg, #FFF5F5 0%, #FFF0F0 100%);
+  border-radius: 16px;
+}
+
+.pricing-plans .section-title {
+  color: #0066CC;
+}
+
+.section-title {
+  font-size: 48px;
+  margin-bottom: 50px;
+  color: #333;
+  text-align: center;
+}
+
+.plans-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  margin-bottom: 30px;
+}
+
+.plan-card {
+  background: white;
+  border-radius: 12px;
+  padding: 40px 30px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  position: relative;
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  animation: slideUp 0.6s ease-out;
+}
+
+.plan-card:hover {
+  transform: translateY(-15px);
+  box-shadow: 0 15px 40px rgba(255, 107, 107, 0.2);
+}
+
+.plan-card.basic { animation-delay: 0.1s; }
+.plan-card.pro { animation-delay: 0.2s; }
+.plan-card.elite { animation-delay: 0.3s; }
+
+.best-badge {
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #0066CC 0%, #06B6D4 100%);
+  color: white;
+  padding: 8px 20px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: translateX(-50%) scale(1);
+  }
+  50% {
+    transform: translateX(-50%) scale(1.05);
+  }
+}
+
+.plan-header {
+  text-align: center;
+  margin-bottom: 30px;
+  padding-bottom: 30px;
+  border-bottom: 2px solid #f0f0f0;
+}
+
+.plan-header h3 {
+  font-size: 24px;
+  margin-bottom: 15px;
+  color: #333;
+}
+
+.plan-price {
+  font-size: 24px;
+  color: #0066CC;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.amount {
+  font-size: 48px;
+  font-weight: 800;
+}
+
+.plan-yearly {
+  font-size: 14px;
+  color: #666;
+}
+
+.yearly-price {
+  color: #0066CC;
+  font-weight: 700;
+}
+
+.plan-features {
+  list-style: none;
+  margin-bottom: 30px;
+  text-align: left;
+}
+
+.plan-features li {
+  padding: 12px 0;
+  color: #666;
+  border-bottom: 1px solid #f0f0f0;
+  font-size: 15px;
+  transition: all 0.3s ease;
+}
+
+.plan-features li:hover {
+  color: #0066CC;
+  padding-left: 10px;
+}
+
+.plan-features li:last-child {
+  border-bottom: none;
+}
+
+.plan-btn {
+  width: 100%;
+  background: #f0f0f0;
+  color: #333;
+  border: none;
+  padding: 14px 20px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.plan-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #0066CC 0%, #06B6D4 100%);
+  transition: left 0.3s ease;
+  z-index: -1;
+}
+
+.plan-btn:hover::before {
+  left: 0;
+}
+
+.plan-btn:hover {
+  color: white;
+  transform: translateY(-2px);
+}
+
+.plan-btn.pro-btn {
+  background: linear-gradient(135deg, #0066CC 0%, #06B6D4 100%);
+  color: white;
+  box-shadow: 0 10px 30px rgba(255, 107, 107, 0.3);
+}
+
+.plan-btn.pro-btn:hover {
+  box-shadow: 0 15px 40px rgba(255, 107, 107, 0.4);
+}
+
+.savings-note {
+  text-align: center;
+  color: #0066CC;
+  font-weight: 700;
+  font-size: 16px;
+  animation: fadeInUp 0.6s ease-out 0.4s both;
+}
+
+.why-choose {
+  background: white;
+  padding: 80px 20px;
+  border-radius: 12px;
+  max-width: 1200px;
+  margin: 60px auto;
+}
+
+.why-choose .section-title {
+  color: #333;
+}
+
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+.benefit {
+  background: #f9f9f9;
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  transition: all 0.4s ease;
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.benefit-1 { animation-delay: 0.1s; }
+.benefit-2 { animation-delay: 0.15s; }
+.benefit-3 { animation-delay: 0.2s; }
+.benefit-4 { animation-delay: 0.25s; }
+.benefit-5 { animation-delay: 0.3s; }
+.benefit-6 { animation-delay: 0.35s; }
+
+.benefit:hover {
+  background: white;
+  transform: translateY(-8px);
+  box-shadow: 0 10px 30px rgba(255, 107, 107, 0.1);
+}
+
+.benefit h4 {
+  font-size: 18px;
+  margin-bottom: 10px;
+  color: #0066CC;
+  transition: color 0.3s ease;
+}
+
+.benefit:hover h4 {
+  color: #06B6D4;
+}
+
+.benefit p {
+  color: #666;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+@media (max-width: 768px) {
+  .services {
+    padding: 40px 15px;
+  }
+
+  .services-header {
+    margin-bottom: 35px;
+  }
+
+  .services-header h2 {
+    font-size: 28px;
+    margin-bottom: 12px;
+  }
+
+  .services-header p {
+    font-size: 14px;
+  }
+
+  .services-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .service-card {
+    padding: 20px;
+  }
+
+  .service-card h3 {
+    font-size: 18px;
+  }
+
+  .service-details {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .pricing-plans {
+    padding: 50px 15px;
+  }
+
+  .plans-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .plan-card {
+    padding: 20px;
+  }
+
+  .plan-header h3 {
+    font-size: 18px;
+  }
+
+  .plan-price .amount {
+    font-size: 28px;
+  }
+
+  .plan-features {
+    font-size: 13px;
+  }
+
+  .why-choose {
+    padding: 50px 15px;
+  }
+
+  .why-choose .section-title {
+    font-size: 24px;
+  }
+
+  .benefits-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .services {
+    padding: 30px 10px;
+  }
+
+  .services-header h2 {
+    font-size: 22px;
+  }
+
+  .services-header p {
+    font-size: 12px;
+  }
+
+  .service-card {
+    padding: 15px;
+  }
+
+  .service-card h3 {
+    font-size: 16px;
+  }
+
+  .service-desc {
+    font-size: 12px;
+  }
+
+  .service-details {
+    font-size: 12px;
+  }
+
+  .book-btn {
+    padding: 10px;
+    font-size: 12px;
+  }
+
+  .pricing-plans {
+    padding: 35px 10px;
+  }
+
+  .plan-card {
+    padding: 15px;
+  }
+
+  .plan-header h3 {
+    font-size: 16px;
+  }
+
+  .plan-price .amount {
+    font-size: 22px;
+  }
+
+  .plan-price {
+    font-size: 12px;
+  }
+
+  .plan-yearly {
+    font-size: 11px;
+  }
+
+  .plan-features {
+    font-size: 12px;
+  }
+
+  .plan-btn {
+    padding: 10px;
+    font-size: 12px;
+  }
+
+  .why-choose {
+    padding: 35px 10px;
+  }
+
+  .why-choose .section-title {
+    font-size: 20px;
+  }
+
+  .benefit-item {
+    padding: 15px;
+  }
+}
